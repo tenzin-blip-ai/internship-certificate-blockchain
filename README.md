@@ -188,3 +188,22 @@ Developed as an academic blockchain project.
 
 ### 4. Revoked Certificate Verification
 ![Revoked Certificate](screenshots/revoked-certificate.png)
+## Automated Testing
+
+The smart contract was tested using Hardhat and Mocha.
+
+### Internship Certificate Test Results
+
+| Test Case | Result |
+|---|---|
+| Issue a certificate | Passed |
+| Revoke a certificate | Passed |
+| Reject a nonexistent certificate | Passed |
+
+All 3 internship certificate tests passed successfully.
+Including Hardhat's 5 sample Counter tests, the total
+was 8 passing tests with zero failures.
+
+### Test Execution Screenshot
+
+![Automated Test Results](screenshots/test-results.png)
