@@ -1,57 +1,177 @@
-# Sample Hardhat 3 Project (`mocha` and `ethers`)
-
-This project showcases a Hardhat 3 project using `mocha` for tests and the `ethers` library for Ethereum interactions.
-
-To learn more about Hardhat 3, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3](https://hardhat.org/hardhat3-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+# Blockchain-Based Internship Certificate System
 
 ## Project Overview
 
-This example project includes:
+A decentralized internship certificate management system developed using Ethereum blockchain technology and Solidity smart contracts.
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+The system allows authorized issuers to issue, verify, and revoke internship certificates through a web-based interface.
 
-## Usage
+## Project Objectives
 
-### Running Tests
+- Prevent unauthorized certificate issuance.
+- Reduce certificate fraud.
+- Provide transparent certificate verification.
+- Maintain certificate records on the blockchain.
+- Simplify internship certificate management.
 
-To run all the tests in the project, execute the following command:
+## Key Features
 
-```shell
+- Internship certificate issuance
+- Unique certificate identification numbers
+- Certificate verification
+- Certificate revocation
+- Owner-based access control
+- Blockchain-based record storage
+- User-friendly web interface
+- Automated smart contract testing
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Solidity | Smart contract development |
+| Ethereum | Blockchain technology |
+| Hardhat 3 | Development and testing |
+| Ethers.js | Blockchain interaction |
+| TypeScript | Testing and deployment |
+| HTML5 | Website structure |
+| CSS3 | Website design |
+| JavaScript | Website functionality |
+| Git and GitHub | Version control |
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[Web Interface]
+    B --> C[JavaScript and Ethers.js]
+    C --> D[Local Ethereum Blockchain]
+    D --> E[Internship Certificate Smart Contract]
+    E --> F[Issue Certificate]
+    E --> G[Verify Certificate]
+    E --> H[Revoke Certificate]
+```
+
+## Certificate Information
+
+Each certificate contains:
+
+- Certificate ID
+- Student name
+- Company name
+- Internship position
+- Completion date
+- Validity status
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/tenzin-blip-ai/internship-certificate-blockchain.git
+cd internship-certificate-blockchain
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Compile smart contracts
+
+```bash
+npx hardhat compile
+```
+
+### 4. Run automated tests
+
+```bash
 npx hardhat test
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
+### 5. Start the local blockchain
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
+```bash
+npx hardhat node
 ```
 
-### Make a deployment to Sepolia
+Keep this terminal running.
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+### 6. Deploy the smart contract
 
-To run the deployment to a local chain:
+Open a second terminal.
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+```bash
+npx hardhat run scripts/deploy.ts --network localhost
 ```
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+Update the saved contract address and any address used by the frontend if necessary.
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+### 7. Start the website
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+Open another terminal.
 
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+```bash
+npx http-server . -p 8080 -a 127.0.0.1
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
+Open the following address in your browser:
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+http://127.0.0.1:8080/frontend/
+
+Windows PowerShell users can use npx.cmd instead of npx if required.
+
+## How to Use
+
+### Issue Certificate
+
+Enter the student name, company name, internship position, and completion date. Click Issue Certificate to create a blockchain record.
+
+### Verify Certificate
+
+Enter the certificate ID and click Verify Certificate to retrieve the certificate information and validity status.
+
+### Revoke Certificate
+
+An authorized issuer can enter a certificate ID and revoke its validity. The certificate record remains available for verification.
+
+## Testing Results
+
+All 8 automated tests passed during local development.
+
+The internship certificate tests covered:
+
+- Successful certificate issuance
+- Successful certificate revocation
+- Rejection of nonexistent certificates
+
+The remaining five tests belong to the Hardhat sample Counter contract.
+
+## Current Deployment
+
+The application currently operates on a local Hardhat blockchain.
+
+It is an academic prototype and is not yet deployed to a public Ethereum network.
+
+Local blockchain records may reset when the node is restarted.
+
+## Future Improvements
+
+- Public Ethereum testnet deployment
+- QR code certificate verification
+- PDF certificate hashing
+- Multiple authorized issuers
+- Certificate management dashboard
+- Transaction history
+- Additional security testing
+
+## Conclusion
+
+This project demonstrates how blockchain technology can improve the transparency and reliability of internship certificate management through smart contracts.
+
+## Developer
+
+GitHub: tenzin-blip-ai
+
+Developed as an academic blockchain project.
