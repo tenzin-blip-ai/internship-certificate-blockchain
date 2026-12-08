@@ -1,0 +1,10 @@
+node_modules/
+cache/
+artifacts/
+types/
+coverage/
+.env
+.env.*
+*.log
+.agents/
+.claude/

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Certificate Verification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Internship Certificate System</h1>
+        <p>Blockchain-Based Certificate Verification</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Issue Certificate</h2>
+
+            <input type="text" id="studentName"
+                placeholder="Student Name">
+
+            <input type="text" id="companyName"
+                placeholder="Company Name">
+
+            <input type="text" id="internshipRole"
+                placeholder="Internship Position">
+
+            <input type="date" id="completionDate">
+
+            <button id="issueBtn">
+                Issue Certificate
+            </button>
+
+            <p id="issueResult"></p>
+        </section>
+
+        <section>
+            <h2>Verify Certificate</h2>
+
+            <input type="number" id="certificateId"
+                placeholder="Enter Certificate ID" min="1">
+
+            <button id="verifyBtn">
+                Verify Certificate
+            </button>
+
+            <div id="verifyResult"></div>
+        </section>
+
+        <section>
+            <h2>Revoke Certificate</h2>
+
+            <input type="number" id="revokeId"
+                placeholder="Enter Certificate ID" min="1">
+
+            <button id="revokeBtn">
+                Revoke Certificate
+            </button>
+
+            <p id="revokeResult"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Blockchain Internship Certificate System</p>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+
+</body>
+</html>
