@@ -175,3 +175,16 @@ This project demonstrates how blockchain technology can improve the transparency
 GitHub: tenzin-blip-ai
 
 Developed as an academic blockchain project.
+## Application Screenshots
+
+### 1. Website Interface
+![Website Interface](screenshots/website.png)
+
+### 2. Successful Certificate Issuance
+![Certificate Issuance](screenshots/issue-certificate.png)
+
+### 3. Valid Certificate Verification
+![Valid Certificate](screenshots/valid-certificate.png)
+
+### 4. Revoked Certificate Verification
+![Revoked Certificate](screenshots/revoked-certificate.png)
