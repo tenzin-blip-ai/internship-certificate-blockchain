@@ -222,4 +222,24 @@ blockchain transactions through a connected wallet.
 
 ### Successful MetaMask Transaction
 
-![MetaMask Transaction](screenshots/metamask-success.png)
+![MetaMask Transaction](screenshots/metamask-success.png)### MetaMask Configuration
+
+1. Install the MetaMask browser extension.
+2. Start the Hardhat local blockchain.
+3. Add a custom network in MetaMask:
+
+   - Network Name: Hardhat Local
+   - RPC URL: http://127.0.0.1:8545
+   - Chain ID: 31337
+   - Currency Symbol: ETH
+
+4. Import the Hardhat deployment account
+   using its local test private key.
+5. Open the application in your browser.
+6. Connect MetaMask using the imported account.
+7. Approve transactions to issue or revoke
+   certificates.
+
+Note: This project uses a local blockchain
+and test ETH. No real cryptocurrency is required.
+Never use Hardhat test accounts on live networks.
