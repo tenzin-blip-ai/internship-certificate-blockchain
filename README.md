@@ -222,7 +222,9 @@ blockchain transactions through a connected wallet.
 
 ### Successful MetaMask Transaction
 
-![MetaMask Transaction](screenshots/metamask-success.png)### MetaMask Configuration
+![MetaMask Transaction](screenshots/metamask-success.png)
+
+### MetaMask Configuration
 
 1. Install the MetaMask browser extension.
 2. Start the Hardhat local blockchain.
