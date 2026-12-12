@@ -1,8 +1,20 @@
 import { ethers } from "../node_modules/ethers/dist/ethers.min.js";
 
-const provider = new ethers.JsonRpcProvider(
-    "http://127.0.0.1:8545"
-);
+if (!window.ethereum) {
+    alert("Please install MetaMask.");
+    throw new Error("MetaMask not found");
+}
+
+await window.ethereum.request({
+    method: "eth_requestAccounts"
+});
+
+await window.ethereum.request({
+    method: "wallet_switchEthereumChain",
+    params: [{ chainId: "0x7a69" }]
+});
+
+const provider = new ethers.BrowserProvider(window.ethereum);
 
 const address = (
     await fetch("../scripts/contract-address.txt")

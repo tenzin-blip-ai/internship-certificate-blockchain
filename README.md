@@ -207,3 +207,19 @@ was 8 passing tests with zero failures.
 ### Test Execution Screenshot
 
 ![Automated Test Results](screenshots/test-results.png)
+## MetaMask Integration
+
+The application integrates MetaMask to authorize
+blockchain transactions through a connected wallet.
+
+### Features
+
+- MetaMask wallet connection
+- Hardhat Local network integration
+- Wallet-based transaction authorization
+- Owner-only certificate issuance and revocation
+- Blockchain transaction confirmation
+
+### Successful MetaMask Transaction
+
+![MetaMask Transaction](screenshots/metamask-success.png)
