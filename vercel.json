@@ -1,0 +1,6 @@
+{
+  "framework": "vite",
+  "buildCommand": "npx vite build react-frontend",
+  "outputDirectory": "react-frontend/dist",
+  "installCommand": "npm ci"
+}
