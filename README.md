@@ -31,22 +31,23 @@ This project provides a blockchain-based solution that improves certificate inte
 - Reduce on-chain storage requirements through IPFS.
 - Provide an accessible and interactive web interface.
 
-## Why Blockchain?
+## Why Blockchain Instead of a Traditional Database?
 
-Blockchain provides a shared and tamper-resistant record of certificate issuance and revocation.
+A traditional database could store certificates, but employers would have to trust whoever controls it. An administrator could edit or delete records, possibly without outsiders noticing.
 
-The advantages of using blockchain include:
+| Requirement | Traditional database | This system (Ethereum) |
+|---|---|---|
+| Changing past records | Administrators can edit or delete | Past transactions cannot practically be rewritten |
+| Verification | Usually through the owner's server or API | Anyone can read the contract through any Sepolia node |
+| Audit history | Depends on logs the owner controls | Issuance and revocation events are public |
+| Write access | Server-side accounts | Enforced by the smart contract |
+| Availability of records | Depends on one organization | Replicated across network nodes |
 
-- Tamper-resistant certificate records.
-- Transparent issuance and revocation history.
-- Independent verification of registered documents.
-- Cryptographic proof of document integrity.
-- Smart contract-based access control.
-- Reduced dependence on a centralized verification database.
+### Trade-offs
 
-The system uses IPFS for document storage and Ethereum for certificate registration and verification.
+A database is faster, cheaper, easier to update, and better for private data. Blockchain writes cost gas and are public, so only document hashes, IPFS CIDs and issuer addresses are recorded, not personal details.
 
-Blockchain confirms that a document matches a registered record, but it does not independently guarantee that the issuer's claims are truthful.
+Blockchain does not prove that a certificate's claims are true. Verifiers must still trust the issuer and confirm that the issuer's wallet address really belongs to that organization. This prototype has a single issuer and uses a test network, so it demonstrates the approach rather than a production service.
 
 ## Key Features
 
