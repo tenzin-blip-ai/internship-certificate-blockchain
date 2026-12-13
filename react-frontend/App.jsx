@@ -22,6 +22,15 @@ const ABI = [
     "event CertificateRevoked(uint256 indexed id)"
 ];
 
+const RPC_URL = import.meta.env.VITE_PUBLIC_RPC_URL || (
+    Number(CHAIN_ID) === 11155111
+        ? "https://ethereum-sepolia-rpc.publicnode.com"
+        : "http://127.0.0.1:8545"
+);
+
+const publicProvider = new ethers.JsonRpcProvider(RPC_URL, Number(CHAIN_ID));
+const readContract = new ethers.Contract(ADDRESS, ABI, publicProvider);
+
 function App() {
     const [contract, setContract] = useState(null);
     const [account, setAccount] = useState("");
@@ -112,7 +121,7 @@ function App() {
                 (authorized ? "Authorized Issuer" : "Verifier")
             );
 
-            await loadHistory(instance);
+            await loadHistory(readContract);
 
         } catch (error) {
             setContract(null);
@@ -184,7 +193,7 @@ function App() {
                 "success"
             );
 
-            await loadHistory(contract);
+            await loadHistory(readContract);
 
         } catch (error) {
             notify("issue", errorText(error), "error");
@@ -197,15 +206,11 @@ function App() {
         try {
             setCertificate(null);
 
-            if (!contract) {
-                throw new Error("Connect MetaMask first.");
-            }
-
             if (!/^[1-9]\d*$/.test(certificateId)) {
                 throw new Error("Enter a valid certificate ID.");
             }
 
-            const result = await contract.verifyCertificate(
+            const result = await readContract.verifyCertificate(
                 certificateId
             );
 
@@ -219,17 +224,13 @@ function App() {
 
     async function verifyDocument() {
         try {
-            if (!contract) {
-                throw new Error("Connect MetaMask first.");
-            }
-
             if (!verifyFile) {
                 throw new Error("Select a certificate document.");
             }
 
             const documentHash = await hashFile(verifyFile);
 
-            const valid = await contract.verifyByHash(
+            const valid = await readContract.verifyByHash(
                 documentHash
             );
 
@@ -283,7 +284,7 @@ function App() {
                 "success"
             );
 
-            await loadHistory(contract);
+            await loadHistory(readContract);
 
         } catch (error) {
             notify("revoke", errorText(error), "error");
@@ -294,25 +295,23 @@ function App() {
 
     async function loadHistory(instance) {
         try {
-            if (!instance) {
-                throw new Error("Connect MetaMask first.");
+            const configuredBlock = import.meta.env.VITE_DEPLOYMENT_BLOCK;
+            if (Number(CHAIN_ID) === 11155111 && !configuredBlock) {
+                throw new Error("Configure VITE_DEPLOYMENT_BLOCK to load history.");
             }
-
-            const fromBlock = Number(
-                import.meta.env.VITE_DEPLOYMENT_BLOCK || 0
-            );
-
-            const issued = await instance.queryFilter(
-                instance.filters.CertificateIssued(),
-                fromBlock,
-                "latest"
-            );
-
-            const revoked = await instance.queryFilter(
-                instance.filters.CertificateRevoked(),
-                fromBlock,
-                "latest"
-            );
+            const fromBlock = Number(configuredBlock || 0);
+            const latest = await publicProvider.getBlockNumber();
+            const issued = [];
+            const revoked = [];
+            for (let start = fromBlock; start <= latest; start += 1000) {
+                const end = Math.min(start + 999, latest);
+                issued.push(...await instance.queryFilter(
+                    instance.filters.CertificateIssued(), start, end
+                ));
+                revoked.push(...await instance.queryFilter(
+                    instance.filters.CertificateRevoked(), start, end
+                ));
+            }
 
             const events = [
                 ...issued.map(event => ({
@@ -339,25 +338,10 @@ function App() {
     }
 
     useEffect(() => {
-        if (!contract) return;
-
-        const refresh = () => {
-            loadHistory(contract);
-        };
-
-        contract.on("CertificateIssued", refresh).catch(
-            error => notify("history", errorText(error), "error")
-        );
-
-        contract.on("CertificateRevoked", refresh).catch(
-            error => notify("history", errorText(error), "error")
-        );
-
-        return () => {
-            contract.off("CertificateIssued", refresh).catch(() => {});
-            contract.off("CertificateRevoked", refresh).catch(() => {});
-        };
-    }, [contract]);
+        loadHistory(readContract);
+        const timer = window.setInterval(() => loadHistory(readContract), 30000);
+        return () => window.clearInterval(timer);
+    }, []);
 
     return (
         <>
@@ -392,10 +376,22 @@ function App() {
                     <input
                         type="file"
                         accept=".pdf,.png,.jpg,.jpeg"
-                        onChange={event => {
-                            setFile(event.target.files[0] || null);
-                            setHash("");
-                        }}
+                        onChange={async event => {
+    const selectedFile = event.target.files[0] || null;
+    setFile(selectedFile);
+    setHash("");
+    setCid("");
+
+    if (selectedFile) {
+        try {
+            const documentHash = await hashFile(selectedFile);
+            setHash(documentHash);
+            notify("issue", "Document hash generated successfully!", "success");
+        } catch (error) {
+            notify("issue", errorText(error), "error");
+        }
+    }
+}}
                     />
 
                     <input
@@ -549,7 +545,7 @@ function App() {
 
                     <button
                         id="refreshHistory"
-                        onClick={() => loadHistory(contract)}
+                        onClick={() => loadHistory(readContract)}
                     >
                         Refresh History
                     </button>
