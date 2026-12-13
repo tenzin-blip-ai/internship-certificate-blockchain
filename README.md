@@ -1,5 +1,11 @@
-
 # Blockchain-Based Internship Certificate System
+
+## Live Demo
+
+- Website: https://internship-certificate-blockchain.vercel.app
+- Network: Ethereum Sepolia (chain ID 11155111)
+- Hosting: Vercel
+- Public verification and activity history do not require a wallet.
 
 ## Project Overview
 
@@ -45,7 +51,8 @@ Blockchain confirms that a document matches a registered record, but it does not
 ## Key Features
 
 - React-based web application.
-- MetaMask wallet connection.
+- MetaMask wallet connection for authorized issuer transactions.
+- Wallet-free public verification and blockchain history.
 - Authorized issuer identification.
 - Certificate document upload.
 - Automatic Keccak-256 document hashing.
@@ -69,6 +76,7 @@ Blockchain confirms that a document matches a registered record, but it does not
 | Hardhat 3 | Development, deployment, and testing |
 | React | Interactive frontend development |
 | Vite | Frontend development and production build |
+| Vercel | Public frontend hosting |
 | Ethers.js | Blockchain interaction |
 | MetaMask | Wallet connection and transaction authorization |
 | IPFS | Decentralized document storage |
@@ -86,7 +94,9 @@ Blockchain confirms that a document matches a registered record, but it does not
 flowchart TD
     A[Authorized Issuer] --> B[React Frontend]
     C[Certificate Verifier] --> B
-    B --> D[MetaMask Wallet]
+    B --> D[MetaMask Wallet for issuer transactions]
+    B --> P[Public JSON-RPC provider for verification and history]
+    P --> F
     B --> E[Ethers.js]
     D --> E
     E --> F[Ethereum Blockchain]
@@ -194,7 +204,7 @@ Open another terminal and run:
 npx hardhat run scripts/deploy.ts --network localhost
 ```
 
-Update the contract address used by the frontend to match the newly deployed contract.
+Update the contract address used by the frontend to match the newly deployed contract. In `react-frontend/.env`, set `VITE_CONTRACT_ADDRESS` to that address, `VITE_CHAIN_ID=0x7a69`, `VITE_PUBLIC_RPC_URL=http://127.0.0.1:8545`, and `VITE_DEPLOYMENT_BLOCK` to the contract deployment block. Vite environment variables are public in the built application; never put private keys or secret tokens in them.
 
 ### 7. Start the React Application
 
@@ -239,9 +249,22 @@ Connect MetaMask to the application and approve certificate issuance or revocati
 
 Never use publicly known Hardhat test accounts on public networks or send real cryptocurrency to them.
 
+## Public Demonstration
+
+1. Open the live website without connecting MetaMask.
+2. Verify certificate ID `1` to see a valid certificate.
+3. Verify certificate ID `2` to see a revoked certificate.
+4. Download the original fictional certificate for ID 1 using its IPFS link and select it under Verify Certificate by Document. The expected result is VALID.
+5. Select an unregistered or revoked document. The expected result is INVALID.
+6. Click Refresh History to inspect issuance and revocation events.
+
+These are the demonstration records observed on December 13, 2026; their status may change if the issuer revokes a certificate.
+
 ## How to Use
 
-### 1. Connect Wallet
+Public verification and history are read-only and do not require MetaMask or transaction fees. Wallet connection is required only for authorized issuance and revocation.
+
+### 1. Connect Wallet (Issuer Only)
 
 - Open the React application.
 - Click Connect MetaMask.
@@ -389,6 +412,18 @@ These findings remain a known limitation of the academic prototype.
 
 ![Blockchain History](screenshots/react-blockchain-history.png)
 
+### 8. Public Verification Evidence
+
+![Valid Certificate](screenshots/public-verification-valid.png)
+
+![Revoked Certificate](screenshots/public-verification-revoked.png)
+
+![Valid Document](screenshots/public-document-valid.png)
+
+![Invalid Document](screenshots/public-document-invalid.png)
+
+![Public Blockchain History](screenshots/public-blockchain-history.png)
+
 ## Deployment Status
 
 | Component | Status |
@@ -403,9 +438,9 @@ These findings remain a known limitation of the academic prototype.
 | Blockchain activity history | Implemented |
 | React production build | Completed |
 | Dependency security audit | Completed with unresolved findings |
-| Sepolia testnet deployment | Pending |
-| Public smart contract verification | Pending |
-| Public website hosting | Pending |
+| Sepolia testnet deployment | Completed |
+| Public smart contract verification | Completed (see evidence below) |
+| Public website hosting | Completed (Vercel) |
 
 ### Local Network
 
@@ -419,12 +454,20 @@ Local blockchain records may reset when the Hardhat node is restarted.
 
 ### Public Testnet
 
-- Planned network: Ethereum Sepolia
-- Smart contract address: Pending deployment
-- Block explorer: Pending deployment
-- Live application URL: Pending hosting
+- Network: Ethereum Sepolia
+- Chain ID: 11155111
+- Block explorer: https://sepolia.etherscan.io/
+- Contract address: 0x912a48648630E7FC2f43B4CdbE1AAaD1CEF348fE
+- Live application URL: https://internship-certificate-blockchain.vercel.app
+
+![Sepolia Deployment](screenshots/sepolia-deployment.png)
+
+![Contract Verification](screenshots/sepolia-contract-verification.png)
 
 ## Limitations
+
+- MetaMask displayed a phishing or wallet-draining warning during public-site testing. Its cause has not been established. Do not bypass the warning or connect a wallet until investigated and resolved; use wallet-free verification for the demonstration.
+- Public verification depends on the availability of the configured RPC provider.
 
 - The current system supports a single authorized issuer.
 - IPFS documents are uploaded manually through Pinata.
