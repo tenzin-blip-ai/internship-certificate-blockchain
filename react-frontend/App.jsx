@@ -474,7 +474,7 @@ function App() {
                                 }
                             </p>
 
-                            /^(b[a-z2-7]+|Qm[1-9A-HJ-NP-Za-km-z]{44})$/.test(certificate.ipfsCID) && (
+                             {/^(b[a-z2-7]+|Qm[1-9A-HJ-NP-Za-km-z]{44})$/.test(certificate.ipfsCID) && (
                                 <a
                                     href={
                                         "https://ipfs.io/ipfs/" +
