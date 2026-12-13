@@ -1,5 +1,4 @@
-
- // SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
 contract InternshipCertificate {
@@ -9,16 +8,22 @@ contract InternshipCertificate {
 
     struct Certificate {
         uint256 id;
-        string studentName;
-        string companyName;
-        string internshipRole;
-        string completionDate;
+        bytes32 documentHash;
+        string ipfsCID;
+        address issuer;
+        uint256 issuedAt;
         bool isValid;
     }
 
     mapping(uint256 => Certificate) public certificates;
+    mapping(bytes32 => uint256) public hashToCertificate;
 
-    event CertificateIssued(uint256 indexed id, string studentName);
+    event CertificateIssued(
+        uint256 indexed id,
+        bytes32 indexed documentHash,
+        address indexed issuer
+    );
+
     event CertificateRevoked(uint256 indexed id);
 
     constructor() {
@@ -31,38 +36,76 @@ contract InternshipCertificate {
     }
 
     function issueCertificate(
-        string memory studentName,
-        string memory companyName,
-        string memory internshipRole,
-        string memory completionDate
+        bytes32 documentHash,
+        string memory ipfsCID
     ) public onlyOwner {
+
+        require(
+            documentHash != bytes32(0),
+            "Invalid document hash"
+        );
+
+        require(
+            bytes(ipfsCID).length > 0,
+            "IPFS CID is required"
+        );
+
+        require(
+            hashToCertificate[documentHash] == 0,
+            "Certificate already exists"
+        );
 
         certificateCount++;
 
         certificates[certificateCount] = Certificate(
             certificateCount,
-            studentName,
-            companyName,
-            internshipRole,
-            completionDate,
+            documentHash,
+            ipfsCID,
+            msg.sender,
+            block.timestamp,
             true
         );
 
-        emit CertificateIssued(certificateCount, studentName);
+        hashToCertificate[documentHash] = certificateCount;
+
+        emit CertificateIssued(
+            certificateCount,
+            documentHash,
+            msg.sender
+        );
     }
 
     function verifyCertificate(uint256 id)
         public view returns (Certificate memory)
     {
-        require(id > 0 && id <= certificateCount,
-            "Certificate does not exist");
+        require(
+            id > 0 && id <= certificateCount,
+            "Certificate does not exist"
+        );
 
         return certificates[id];
     }
 
-    function revokeCertificate(uint256 id) public onlyOwner {
-        require(id > 0 && id <= certificateCount,
-            "Certificate does not exist");
+    function verifyByHash(bytes32 documentHash)
+        public view returns (bool)
+    {
+        uint256 id = hashToCertificate[documentHash];
+
+        return id != 0 && certificates[id].isValid;
+    }
+
+    function revokeCertificate(uint256 id)
+        public onlyOwner
+    {
+        require(
+            id > 0 && id <= certificateCount,
+            "Certificate does not exist"
+        );
+
+        require(
+            certificates[id].isValid,
+            "Certificate already revoked"
+        );
 
         certificates[id].isValid = false;
 

@@ -11,11 +11,19 @@
     <header>
         <h1>Internship Certificate System</h1>
         <p>Blockchain-Based Certificate Verification</p>
+
+        <button id="connectWallet">
+            Connect MetaMask
+        </button>
+
+        <p id="walletStatus">Wallet not connected</p>
     </header>
 
     <main>
+
         <section>
             <h2>Issue Certificate</h2>
+            <p>Register an internship certificate on the blockchain.</p>
 
             <input type="text" id="studentName"
                 placeholder="Student Name">
@@ -26,7 +34,18 @@
             <input type="text" id="internshipRole"
                 placeholder="Internship Position">
 
+            <label for="completionDate">Completion Date</label>
             <input type="date" id="completionDate">
+
+            <label for="certificateFile">Upload Certificate</label>
+            <input type="file" id="certificateFile"
+                accept=".pdf,.png,.jpg,.jpeg">
+
+            <input type="text" id="documentHash"
+                placeholder="Generated Document Hash" readonly>
+
+            <input type="text" id="ipfsCID"
+                placeholder="IPFS Content Identifier (CID)">
 
             <button id="issueBtn">
                 Issue Certificate
@@ -36,7 +55,8 @@
         </section>
 
         <section>
-            <h2>Verify Certificate</h2>
+            <h2>Verify Certificate by ID</h2>
+            <p>Check certificate details and validity.</p>
 
             <input type="number" id="certificateId"
                 placeholder="Enter Certificate ID" min="1">
@@ -49,7 +69,22 @@
         </section>
 
         <section>
+            <h2>Verify Certificate by Document</h2>
+            <p>Upload a certificate to check its authenticity.</p>
+
+            <input type="file" id="verifyFile"
+                accept=".pdf,.png,.jpg,.jpeg">
+
+            <button id="verifyHashBtn">
+                Verify Document
+            </button>
+
+            <div id="hashResult"></div>
+        </section>
+
+        <section>
             <h2>Revoke Certificate</h2>
+            <p>Only the authorized issuer can revoke certificates.</p>
 
             <input type="number" id="revokeId"
                 placeholder="Enter Certificate ID" min="1">
@@ -60,10 +95,25 @@
 
             <p id="revokeResult"></p>
         </section>
+
+        <section>
+            <h2>Blockchain Activity History</h2>
+            <p>View certificate issuance and revocation events.</p>
+
+            <button id="refreshHistory">
+                Refresh History
+            </button>
+
+            <div id="eventHistory">
+                No activity loaded.
+            </div>
+        </section>
+
     </main>
 
     <footer>
         <p>Blockchain Internship Certificate System</p>
+        <p>Powered by Ethereum, Solidity, MetaMask and IPFS</p>
     </footer>
 
     <script src="app.js" type="module"></script>

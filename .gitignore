@@ -8,3 +8,4 @@ coverage/
 *.log
 .agents/
 .claude/
+react-frontend/dist/

@@ -1,96 +1,184 @@
+
 # Blockchain-Based Internship Certificate System
 
 ## Project Overview
 
-A decentralized internship certificate management system developed using Ethereum blockchain technology and Solidity smart contracts.
+A decentralized internship certificate management and verification system developed using Ethereum, Solidity, React, MetaMask, and IPFS.
 
-The system allows authorized issuers to issue, verify, and revoke internship certificates through a web-based interface.
+The system allows authorized issuers to register and revoke internship certificates while enabling users to verify certificate authenticity using a certificate ID or the original digital document.
+
+Instead of storing personal information directly on the blockchain, the system stores cryptographic document hashes and IPFS content identifiers.
+
+## Problem Statement
+
+Traditional internship certificates can be forged, modified, or duplicated. Employers may also experience difficulties verifying certificates issued by different organizations.
+
+This project provides a blockchain-based solution that improves certificate integrity, transparency, and verification reliability.
 
 ## Project Objectives
 
-- Prevent unauthorized certificate issuance.
-- Reduce certificate fraud.
-- Provide transparent certificate verification.
-- Maintain certificate records on the blockchain.
-- Simplify internship certificate management.
+- Reduce internship certificate fraud.
+- Prevent unauthorized certificate issuance and revocation.
+- Enable document authenticity verification.
+- Detect modifications to registered certificate documents.
+- Maintain transparent blockchain transaction records.
+- Reduce on-chain storage requirements through IPFS.
+- Provide an accessible and interactive web interface.
+
+## Why Blockchain?
+
+Blockchain provides a shared and tamper-resistant record of certificate issuance and revocation.
+
+The advantages of using blockchain include:
+
+- Tamper-resistant certificate records.
+- Transparent issuance and revocation history.
+- Independent verification of registered documents.
+- Cryptographic proof of document integrity.
+- Smart contract-based access control.
+- Reduced dependence on a centralized verification database.
+
+The system uses IPFS for document storage and Ethereum for certificate registration and verification.
+
+Blockchain confirms that a document matches a registered record, but it does not independently guarantee that the issuer's claims are truthful.
 
 ## Key Features
 
-- Internship certificate issuance
-- Unique certificate identification numbers
-- Certificate verification
-- Certificate revocation
-- Owner-based access control
-- Blockchain-based record storage
-- User-friendly web interface
-- Automated smart contract testing
+- React-based web application.
+- MetaMask wallet connection.
+- Authorized issuer identification.
+- Certificate document upload.
+- Automatic Keccak-256 document hashing.
+- IPFS content identifier registration.
+- Certificate issuance through smart contracts.
+- Certificate verification by ID.
+- Certificate verification by document hash.
+- Duplicate certificate prevention.
+- Certificate revocation.
+- Blockchain activity history.
+- Transaction confirmation and error handling.
+- Automated smart contract security testing.
+- Responsive website design.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Solidity | Smart contract development |
-| Ethereum | Blockchain technology |
-| Hardhat 3 | Development and testing |
+| Ethereum | Blockchain infrastructure |
+| Hardhat 3 | Development, deployment, and testing |
+| React | Interactive frontend development |
+| Vite | Frontend development and production build |
 | Ethers.js | Blockchain interaction |
-| TypeScript | Testing and deployment |
+| MetaMask | Wallet connection and transaction authorization |
+| IPFS | Decentralized document storage |
+| Pinata | IPFS file uploading and pinning |
+| TypeScript | Smart contract testing and deployment scripts |
+| JavaScript | Application functionality |
 | HTML5 | Website structure |
-| CSS3 | Website design |
-| JavaScript | Website functionality |
-| Git and GitHub | Version control |
+| CSS3 | Website styling |
+| Mocha | Automated testing |
+| Git and GitHub | Version control and collaboration |
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    A[User] --> B[Web Interface]
-    B --> C[JavaScript and Ethers.js]
-    C --> D[Local Ethereum Blockchain]
-    D --> E[Internship Certificate Smart Contract]
-    E --> F[Issue Certificate]
-    E --> G[Verify Certificate]
-    E --> H[Revoke Certificate]
+    A[Authorized Issuer] --> B[React Frontend]
+    C[Certificate Verifier] --> B
+    B --> D[MetaMask Wallet]
+    B --> E[Ethers.js]
+    D --> E
+    E --> F[Ethereum Blockchain]
+    F --> G[Internship Certificate Smart Contract]
+    G --> H[Certificate Issuance]
+    G --> I[Certificate Verification]
+    G --> J[Certificate Revocation]
+    G --> K[Blockchain Events]
+    K --> B
+    A --> L[Pinata]
+    L --> M[IPFS Document Storage]
+    M --> N[IPFS Content Identifier]
+    N --> B
+    B --> O[Keccak-256 Document Hash]
+    O --> E
 ```
 
-## Certificate Information
+## Certificate Data Structure
 
-Each certificate contains:
+Each blockchain certificate record contains:
 
-- Certificate ID
-- Student name
-- Company name
-- Internship position
-- Completion date
-- Validity status
+| Field | Description |
+|---|---|
+| Certificate ID | Unique certificate identification number |
+| Document Hash | Keccak-256 hash of the original document |
+| IPFS CID | Content identifier of the stored document |
+| Issuer | Ethereum wallet address of the authorized issuer |
+| Issued At | Blockchain issuance timestamp |
+| Validity Status | Active or revoked certificate status |
 
-## Installation and Setup
+Personal information such as student names, company names, and internship details is not stored directly in the smart contract.
 
-### 1. Clone the repository
+Only fictional demonstration documents are used on public IPFS. Confidential documents should not be uploaded to public IPFS without appropriate privacy protection.
+
+## Project Structure
+
+```text
+internship-certificate-blockchain/
+├── contracts/
+│   └── InternshipCertificate.sol
+├── scripts/
+│   ├── deploy.ts
+│   ├── interact.ts
+│   └── contract-address.txt
+├── test/
+│   └── InternshipCertificate.ts
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── react-frontend/
+│   ├── App.jsx
+│   ├── index.html
+│   └── style.css
+├── screenshots/
+├── hardhat.config.ts
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
+```
+
+The React frontend is the primary application. The original HTML and JavaScript frontend is retained as an earlier implementation.
+
+## Installation and Local Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/tenzin-blip-ai/internship-certificate-blockchain.git
 cd internship-certificate-blockchain
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Compile smart contracts
+### 3. Compile Smart Contracts
 
 ```bash
 npx hardhat compile
 ```
 
-### 4. Run automated tests
+### 4. Run Automated Tests
 
 ```bash
 npx hardhat test
 ```
 
-### 5. Start the local blockchain
+### 5. Start the Local Blockchain
 
 ```bash
 npx hardhat node
@@ -98,150 +186,272 @@ npx hardhat node
 
 Keep this terminal running.
 
-### 6. Deploy the smart contract
+### 6. Deploy the Smart Contract
 
-Open a second terminal.
+Open another terminal and run:
 
 ```bash
 npx hardhat run scripts/deploy.ts --network localhost
 ```
 
-Update the saved contract address and any address used by the frontend if necessary.
+Update the contract address used by the frontend to match the newly deployed contract.
 
-### 7. Start the website
+### 7. Start the React Application
 
-Open another terminal.
+Open another terminal and run:
 
 ```bash
-npx http-server . -p 8080 -a 127.0.0.1
+npx vite react-frontend --host 127.0.0.1
 ```
 
-Open the following address in your browser:
+Open the following address in a browser with MetaMask installed:
 
-http://127.0.0.1:8080/frontend/
+http://127.0.0.1:5173/
 
-Windows PowerShell users can use npx.cmd instead of npx if required.
+### 8. Create a Production Build
+
+```bash
+npx vite build react-frontend
+```
+
+The generated production files are located in:
+
+```text
+react-frontend/dist/
+```
+
+Windows PowerShell users can use `npm.cmd` and `npx.cmd` instead of `npm` and `npx` when required.
+
+## MetaMask Configuration
+
+Install the MetaMask browser extension and configure the following local development network:
+
+| Setting | Value |
+|---|---|
+| Network Name | Hardhat Local |
+| RPC URL | http://127.0.0.1:8545 |
+| Chain ID | 31337 |
+| Currency Symbol | ETH |
+
+Import the local Hardhat deployment account using its development-only private key.
+
+Connect MetaMask to the application and approve certificate issuance or revocation transactions.
+
+Never use publicly known Hardhat test accounts on public networks or send real cryptocurrency to them.
 
 ## How to Use
 
-### Issue Certificate
+### 1. Connect Wallet
 
-Enter the student name, company name, internship position, and completion date. Click Issue Certificate to create a blockchain record.
+- Open the React application.
+- Click Connect MetaMask.
+- Approve the wallet connection.
+- The application identifies whether the connected wallet is the authorized issuer.
 
-### Verify Certificate
+### 2. Issue Certificate
 
-Enter the certificate ID and click Verify Certificate to retrieve the certificate information and validity status.
+- Prepare a fictional demonstration certificate in PDF format.
+- Upload the certificate to public IPFS using Pinata.
+- Copy the generated IPFS CID.
+- Select the same certificate file in the application.
+- The application automatically generates its document hash.
+- Enter the IPFS CID.
+- Click Issue Certificate.
+- Approve the MetaMask transaction.
+- Receive the certificate ID and transaction hash.
 
-### Revoke Certificate
+### 3. Verify Certificate by ID
 
-An authorized issuer can enter a certificate ID and revoke its validity. The certificate record remains available for verification.
+- Enter the certificate ID.
+- Click Verify Certificate.
+- Review the document hash, issuer address, IPFS CID, issuance date, and validity status.
+- Open the original IPFS certificate using the provided link.
 
-## Testing Results
+### 4. Verify Certificate by Document
 
-All 8 automated tests passed during local development.
+- Upload the certificate document.
+- Click Verify Document.
+- The application calculates its cryptographic hash.
+- The smart contract checks whether the hash matches an active certificate.
 
-The internship certificate tests covered:
+A modified document produces a different hash and will not match the original registered document.
 
-- Successful certificate issuance
-- Successful certificate revocation
-- Rejection of nonexistent certificates
+### 5. Revoke Certificate
 
-The remaining five tests belong to the Hardhat sample Counter contract.
+- Connect using the authorized issuer wallet.
+- Enter the certificate ID.
+- Click Revoke Certificate.
+- Approve the transaction in MetaMask.
 
-## Current Deployment
+The certificate remains recorded on the blockchain, but its validity status changes to revoked.
 
-The application currently operates on a local Hardhat blockchain.
+### 6. View Blockchain Activity
 
-It is an academic prototype and is not yet deployed to a public Ethereum network.
+The blockchain activity history displays certificate issuance and revocation events retrieved from the smart contract.
 
-Local blockchain records may reset when the node is restarted.
+Users can review certificate IDs and blockchain transaction hashes.
 
-## Future Improvements
+## Smart Contract Security
 
-- Public Ethereum testnet deployment
-- QR code certificate verification
-- PDF certificate hashing
-- Multiple authorized issuers
-- Certificate management dashboard
-- Transaction history
-- Additional security testing
+The smart contract implements the following security mechanisms:
 
-## Conclusion
+- Owner-only certificate issuance.
+- Owner-only certificate revocation.
+- Duplicate document hash prevention.
+- Empty document hash rejection.
+- Empty IPFS CID rejection.
+- Nonexistent certificate validation.
+- Repeated revocation prevention.
+- Cryptographic document integrity verification.
 
-This project demonstrates how blockchain technology can improve the transparency and reliability of internship certificate management through smart contracts.
+The current prototype supports a single authorized issuer.
 
-## Developer
-
-GitHub: tenzin-blip-ai
-
-Developed as an academic blockchain project.
-## Application Screenshots
-
-### 1. Website Interface
-![Website Interface](screenshots/website.png)
-
-### 2. Successful Certificate Issuance
-![Certificate Issuance](screenshots/issue-certificate.png)
-
-### 3. Valid Certificate Verification
-![Valid Certificate](screenshots/valid-certificate.png)
-
-### 4. Revoked Certificate Verification
-![Revoked Certificate](screenshots/revoked-certificate.png)
 ## Automated Testing
 
 The smart contract was tested using Hardhat and Mocha.
 
-### Internship Certificate Test Results
-
 | Test Case | Result |
 |---|---|
-| Issue a certificate | Passed |
-| Revoke a certificate | Passed |
-| Reject a nonexistent certificate | Passed |
+| Successful certificate issuance | Passed |
+| Document hash verification | Passed |
+| Successful certificate revocation | Passed |
+| Nonexistent certificate rejection | Passed |
+| Duplicate certificate rejection | Passed |
+| Unauthorized issuance rejection | Passed |
+| Unauthorized revocation rejection | Passed |
+| Empty document hash rejection | Passed |
+| Empty IPFS CID rejection | Passed |
+| Repeated revocation rejection | Passed |
 
-All 3 internship certificate tests passed successfully.
-Including Hardhat's 5 sample Counter tests, the total
-was 8 passing tests with zero failures.
+### Test Summary
 
-### Test Execution Screenshot
+- Internship certificate tests: 10 passed.
+- Hardhat sample Counter tests: 5 passed.
+- Total automated tests: 15 passed.
+- Failed tests: 0.
 
-![Automated Test Results](screenshots/test-results.png)
-## MetaMask Integration
+![Security Test Results](screenshots/security-test-results.png)
 
-The application integrates MetaMask to authorize
-blockchain transactions through a connected wallet.
+## Dependency Security Audit
 
-### Features
+The project dependencies were examined using:
 
-- MetaMask wallet connection
-- Hardhat Local network integration
-- Wallet-based transaction authorization
-- Owner-only certificate issuance and revocation
-- Blockchain transaction confirmation
+```bash
+npm audit
+npm audit --omit=dev
+```
 
-### Successful MetaMask Transaction
+| Audit Category | Result |
+|---|---|
+| Full dependency audit | 21 findings |
+| Moderate severity | 5 |
+| High severity | 16 |
+| Critical severity | 0 |
+| Production dependency audit | 0 reported findings |
 
-![MetaMask Transaction](screenshots/metamask-success.png)
+The full audit identified vulnerabilities in development-classified dependencies, including packages associated with Hardhat and Ethers.js.
 
-### MetaMask Configuration
+Several findings had no available automatic fix. Forced dependency upgrades were avoided to prevent breaking the existing development environment.
 
-1. Install the MetaMask browser extension.
-2. Start the Hardhat local blockchain.
-3. Add a custom network in MetaMask:
+The production-only audit excludes development-classified dependencies and does not independently establish that the compiled frontend is vulnerability-free.
 
-   - Network Name: Hardhat Local
-   - RPC URL: http://127.0.0.1:8545
-   - Chain ID: 31337
-   - Currency Symbol: ETH
+These findings remain a known limitation of the academic prototype.
 
-4. Import the Hardhat deployment account
-   using its local test private key.
-5. Open the application in your browser.
-6. Connect MetaMask using the imported account.
-7. Approve transactions to issue or revoke
-   certificates.
+![Dependency Audit](screenshots/dependency-audit.png)
 
-Note: This project uses a local blockchain
-and test ETH. No real cryptocurrency is required.
-Never use Hardhat test accounts on live networks.
+## Application Screenshots
+
+### 1. React and MetaMask Wallet Connection
+
+![Wallet Connection](screenshots/react-wallet-connected.png..png)
+
+### 2. Successful Certificate Issuance
+
+![Certificate Issuance](screenshots/react-issue-success.png)
+
+### 3. Certificate Verification by ID
+
+![Certificate Verification](screenshots/react-verify-success.png)
+
+### 4. Document Hash Verification
+
+![Document Verification](screenshots/react-document-verified.png)
+
+### 5. Original Certificate Retrieved from IPFS
+
+![IPFS Certificate](screenshots/react-ipfs-original.png)
+
+### 6. Certificate Revocation
+
+![Revocation Verification](screenshots/document-revocation-verification.png)
+
+### 7. Blockchain Activity History
+
+![Blockchain History](screenshots/react-blockchain-history.png)
+
+## Deployment Status
+
+| Component | Status |
+|---|---|
+| Smart contract development | Completed |
+| Local Hardhat deployment | Completed |
+| Automated smart contract testing | Completed |
+| MetaMask integration | Completed |
+| IPFS integration | Completed |
+| React frontend | Completed |
+| Document hash verification | Completed |
+| Blockchain activity history | Implemented |
+| React production build | Completed |
+| Dependency security audit | Completed with unresolved findings |
+| Sepolia testnet deployment | Pending |
+| Public smart contract verification | Pending |
+| Public website hosting | Pending |
+
+### Local Network
+
+- Network: Hardhat Local
+- Chain ID: 31337
+- RPC URL: http://127.0.0.1:8545
+
+The local contract address is recorded in `scripts/contract-address.txt`.
+
+Local blockchain records may reset when the Hardhat node is restarted.
+
+### Public Testnet
+
+- Planned network: Ethereum Sepolia
+- Smart contract address: Pending deployment
+- Block explorer: Pending deployment
+- Live application URL: Pending hosting
+
+## Limitations
+
+- The current system supports a single authorized issuer.
+- IPFS documents are uploaded manually through Pinata.
+- Public IPFS is unsuitable for unprotected confidential documents.
+- The issuer must ensure the uploaded document corresponds to the registered IPFS CID.
+- Development dependency vulnerabilities remain unresolved.
+- The system is an academic prototype and has not undergone an independent professional security audit.
+
+## Future Improvements
+
+- Multiple authorized issuers.
+- QR code certificate verification.
+- Automated and secure IPFS uploading.
+- Encrypted certificate storage.
+- Advanced certificate management dashboard.
+- Improved dependency security.
+- Additional integration and frontend testing.
+- Institutional certificate issuer authentication.
+
+## Conclusion
+
+The Blockchain-Based Internship Certificate System demonstrates how Ethereum smart contracts, React, MetaMask, and IPFS can work together to improve certificate integrity and verification.
+
+By combining cryptographic document hashing, authorized issuance, decentralized document storage, and transparent blockchain records, the project provides a functional academic prototype for internship certificate management.
+
+## Repository
+
+GitHub: https://github.com/tenzin-blip-ai/internship-certificate-blockchain
+
+Developed as an academic blockchain project.

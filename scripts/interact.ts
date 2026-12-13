@@ -14,11 +14,14 @@ async function main() {
     address
   );
 
+  const document = "Demo Student - ABC Company - Business Intern - 2026-12-08";
+
+  const documentHash = ethers.id(document);
+  const ipfsCID = "demo-ipfs-cid";
+
   const tx = await certificate.issueCertificate(
-    "Demo Student",
-    "ABC Company",
-    "Business Intern",
-    "2026-12-08"
+    documentHash,
+    ipfsCID
   );
 
   await tx.wait();
@@ -29,7 +32,15 @@ async function main() {
   const result = await certificate.verifyCertificate(id);
 
   console.log("Certificate ID:", id.toString());
-  console.log("Certificate details:", result);
+  console.log("Document Hash:", result.documentHash);
+  console.log("IPFS Reference:", result.ipfsCID);
+  console.log("Issuer:", result.issuer);
+  console.log("Issued At:", result.issuedAt.toString());
+  console.log("Valid:", result.isValid);
+
+  const verified = await certificate.verifyByHash(documentHash);
+
+  console.log("Hash Verification:", verified);
 }
 
 main().catch((error) => {

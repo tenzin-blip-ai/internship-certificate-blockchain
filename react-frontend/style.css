@@ -1,0 +1,200 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #243247;
+}
+
+header {
+    background-color: #142b49;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    color: #cbd5e1;
+    margin-bottom: 0;
+}
+
+#connectWallet {
+    background-color: #f59e0b;
+    color: #142b49;
+    width: auto;
+    padding: 12px 25px;
+    margin-top: 20px;
+}
+
+#walletStatus {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+main {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: #142b49;
+    margin-top: 0;
+}
+
+section p {
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #94b5dc;
+}
+
+input[type="file"] {
+    background-color: #f8fafc;
+    border: 2px dashed #94a3b8;
+    cursor: pointer;
+}
+
+input[readonly] {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    background-color: #142b49;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+#issueBtn {
+    background-color: #142b49;
+}
+
+#verifyBtn,
+#verifyHashBtn {
+    background-color: #15803d;
+}
+
+#revokeBtn {
+    background-color: #b91c1c;
+}
+
+#refreshHistory {
+    background-color: #0369a1;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#issueResult,
+#verifyResult,
+#revokeResult,
+#hashResult,
+#eventHistory {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    margin-top: 15px;
+}
+
+.success {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.error {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.pending {
+    color: #b45309;
+    font-weight: bold;
+}
+
+#eventHistory {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 15px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.event-item {
+    padding: 12px;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.event-item:last-child {
+    border-bottom: none;
+}
+
+footer {
+    background-color: #142b49;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
