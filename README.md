@@ -476,6 +476,42 @@ Local blockchain records may reset when the Hardhat node is restarted.
 - Development dependency vulnerabilities remain unresolved.
 - The system is an academic prototype and has not undergone an independent professional security audit.
 
+## Dependency Security and Regression Testing
+
+### Security Improvements
+
+- Moved Ethers.js into production dependencies.
+- Pinned Ethers.js to version 6.17.0.
+- Updated the WebSocket dependency (ws) to 8.23.2.
+- Avoided breaking dependency downgrades.
+
+### Validation Results
+
+- Production dependency audit: 0 reported vulnerabilities.
+- Automated tests: 15 passed, including 10 certificate-specific tests.
+- React production build: Successful.
+- Valid certificate verification: Passed.
+- Revoked certificate verification: Passed.
+- Blockchain activity history: Passed.
+
+### Testing Evidence
+
+- [Production Dependency Audit](screenshots/production-dependency-audit.png)
+- [Regression Tests](screenshots/security-regression-test.png)
+- [Frontend Build](screenshots/security-frontend-build.png)
+- [Valid Certificate](screenshots/regression-valid-certificate.png)
+- [Revoked Certificate](screenshots/regression-revoked-certificate.png)
+- [Issuance History](screenshots/regression-issuance-history.png)
+- [Revocation History](screenshots/regression-revocation-history.png)
+
+### Known Security Limitations
+
+- 18 development dependency vulnerabilities remain.
+- The MetaMask security warning remains unresolved.
+- Users should not bypass wallet security warnings.
+- No independent security audit has been conducted.
+- This project is an educational testnet prototype.
+
 ## Future Improvements
 
 - Multiple authorized issuers.
