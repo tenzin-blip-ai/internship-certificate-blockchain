@@ -13,6 +13,7 @@ The Blockchain-Based Internship Certificate System is a web application that all
 2. Visit https://internship-certificate-blockchain.vercel.app.
 3. The homepage displays the main features of the system.
 4. Explore the certificate verification and blockchain activity sections.
+5. ![Project Homepage](../homepage.png)
 
 ### 3. Verify Certificate ID 1
 
@@ -21,6 +22,8 @@ The Blockchain-Based Internship Certificate System is a web application that all
 3. Click "Verify Certificate".
 4. Wait for the certificate information to appear.
 5. Check the verification status.
+6. ![Certificate ID 1 - Valid](../certificate1.png)
+
 
 **Observation:** Certificate ID 1 displayed a VALID status. The page also showed certificate details, including its document hash, IPFS CID, issuer, and issue date.
 
@@ -30,6 +33,7 @@ The Blockchain-Based Internship Certificate System is a web application that all
 2. Enter `2`.
 3. Click "Verify Certificate".
 4. Review the verification result.
+5. ![Certificate ID 2 - Revoked](../certificate2.png)
 
 **Observation:** Certificate ID 2 displayed a REVOKED status. This shows that the system can identify certificates that have been revoked.
 
@@ -39,6 +43,7 @@ The Blockchain-Based Internship Certificate System is a web application that all
 2. Locate the "View Original IPFS Certificate" link.
 3. Click the link to open the original document.
 4. Download the certificate to your computer.
+5. ![Document Verification - Valid](../document-verification.png)
 
 IPFS provides a way to access the original certificate document.
 
@@ -49,6 +54,8 @@ IPFS provides a way to access the original certificate document.
 3. Select the downloaded original certificate.
 4. Click the verification button.
 5. Review the result displayed by the system.
+ 
+![Document Verification - Valid](../document-verification.png)
 
 The application checks whether the uploaded document matches the registered certificate.
 
