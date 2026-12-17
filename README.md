@@ -535,3 +535,10 @@ By combining cryptographic document hashing, authorized issuance, decentralized 
 GitHub: https://github.com/tenzin-blip-ai/internship-certificate-blockchain
 
 Developed as an academic blockchain project.
+
+## Project Documentation
+
+- [Beginner-Friendly User Guide](docs/USER-GUIDE.md) - Sabita
+- [Frontend Testing Report](docs/FRONTEND-TESTING.md) - Sudhir
+- [Smart Contract Testing Report](docs/BRINDA_SMART_CONTRACT_TESTING_REPORT.md) - Brinda
+
