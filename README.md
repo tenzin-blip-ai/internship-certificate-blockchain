@@ -7,6 +7,8 @@
 - Hosting: Vercel
 - Public verification and activity history do not require a wallet.
 
+> **Current public demonstration mode (20 December 2026):** The Vercel site is read-only. Verify certificate ID `1` (VALID), ID `2` (REVOKED), verify a document hash, or refresh the blockchain activity history without connecting a wallet. Wallet connection, issuance and revocation on the public frontend are disabled pending a security review. These issuer operations remain available on the local Hardhat chain (31337) using `localhost` or `127.0.0.1`. [Review request #324584](https://github.com/MetaMask/eth-phishing-detect/issues/324584) is open; the warning has not been resolved. Do not bypass wallet security warnings.
+
 ## Project Overview
 
 A decentralized internship certificate management and verification system developed using Ethereum, Solidity, React, MetaMask, and IPFS.
@@ -52,7 +54,7 @@ Blockchain does not prove that a certificate's claims are true. Verifiers must s
 ## Key Features
 
 - React-based web application.
-- MetaMask wallet connection for authorized issuer transactions.
+- MetaMask wallet connection for authorized issuer transactions in local development; disabled on the public website.
 - Wallet-free public verification and blockchain history.
 - Authorized issuer identification.
 - Certificate document upload.
@@ -246,7 +248,7 @@ Install the MetaMask browser extension and configure the following local develop
 
 Import the local Hardhat deployment account using its development-only private key.
 
-Connect MetaMask to the application and approve certificate issuance or revocation transactions.
+For the local Hardhat application only, connect MetaMask using a development-only account and approve test certificate issuance or revocation transactions. Do not connect a wallet if a security warning appears.
 
 Never use publicly known Hardhat test accounts on public networks or send real cryptocurrency to them.
 
@@ -259,20 +261,20 @@ Never use publicly known Hardhat test accounts on public networks or send real c
 5. Select an unregistered or revoked document. The expected result is INVALID.
 6. Click Refresh History to inspect issuance and revocation events.
 
-These are the demonstration records observed on December 13, 2026; their status may change if the issuer revokes a certificate.
+These are the demonstration records originally observed on December 13, 2026. On December 20 the project owner confirmed all three activity records (two issuances and one revocation) appeared on the updated public website. Records can change if the issuer makes further transactions. RPC-provider availability can affect retrieval; click Refresh History to retry if necessary.
 
 ## How to Use
 
-Public verification and history are read-only and do not require MetaMask or transaction fees. Wallet connection is required only for authorized issuance and revocation.
+Public verification and history are read-only and do not require MetaMask or transaction fees. The wallet-dependent steps below (1, 2 and 5) are for the local Hardhat development application only. They are disabled on the public website pending review.
 
-### 1. Connect Wallet (Issuer Only)
+### 1. Connect Wallet (Local Development, Issuer Only)
 
 - Open the React application.
 - Click Connect MetaMask.
 - Approve the wallet connection.
 - The application identifies whether the connected wallet is the authorized issuer.
 
-### 2. Issue Certificate
+### 2. Issue Certificate (Local Development)
 
 - Prepare a fictional demonstration certificate in PDF format.
 - Upload the certificate to public IPFS using Pinata.
@@ -300,7 +302,7 @@ Public verification and history are read-only and do not require MetaMask or tra
 
 A modified document produces a different hash and will not match the original registered document.
 
-### 5. Revoke Certificate
+### 5. Revoke Certificate (Local Development)
 
 - Connect using the authorized issuer wallet.
 - Enter the certificate ID.
@@ -313,7 +315,7 @@ The certificate remains recorded on the blockchain, but its validity status chan
 
 The blockchain activity history displays certificate issuance and revocation events retrieved from the smart contract.
 
-Users can review certificate IDs and blockchain transaction hashes.
+Users can review certificate IDs and blockchain transaction hashes. History queries begin at the configured contract deployment block, retrieve logs through the latest block, decode the events and sort them newest-first. Automatic polling was removed to reduce redundant RPC requests.
 
 ## Smart Contract Security
 
@@ -367,13 +369,13 @@ npm audit --omit=dev
 
 | Audit Category | Result |
 |---|---|
-| Full dependency audit | 21 findings |
+| Initial full dependency audit (before dependency update) | 21 findings |
 | Moderate severity | 5 |
 | High severity | 16 |
 | Critical severity | 0 |
-| Production dependency audit | 0 reported findings |
+| Most recent production dependency audit (after dependency update) | 0 reported findings |
 
-The full audit identified vulnerabilities in development-classified dependencies, including packages associated with Hardhat and Ethers.js.
+The initial full audit identified vulnerabilities in development-classified dependencies, including packages associated with Hardhat and Ethers.js. Ethers.js has since been moved into production dependencies and its WebSocket dependency updated; see the regression testing section for follow-up results.
 
 Several findings had no available automatic fix. Forced dependency upgrades were avoided to prevent breaking the existing development environment.
 
@@ -384,6 +386,8 @@ These findings remain a known limitation of the academic prototype.
 ![Dependency Audit](screenshots/dependency-audit.png)
 
 ## Application Screenshots
+
+The wallet connection, issuance and revocation screenshots show earlier test runs. They are historical evidence, not an indication that public wallet operations are currently enabled.
 
 ### 1. React and MetaMask Wallet Connection
 
@@ -432,16 +436,16 @@ These findings remain a known limitation of the academic prototype.
 | Smart contract development | Completed |
 | Local Hardhat deployment | Completed |
 | Automated smart contract testing | Completed |
-| MetaMask integration | Completed |
+| MetaMask integration | Implemented; public wallet operations disabled pending review |
 | IPFS integration | Completed |
 | React frontend | Completed |
 | Document hash verification | Completed |
-| Blockchain activity history | Implemented |
+| Blockchain activity history | Updated; records confirmed by project owner, subject to RPC availability |
 | React production build | Completed |
 | Dependency security audit | Completed with unresolved findings |
 | Sepolia testnet deployment | Completed |
 | Public smart contract verification | Completed (see evidence below) |
-| Public website hosting | Completed (Vercel) |
+| Public website hosting | Completed (Vercel; read-only public verification mode) |
 
 ### Local Network
 
@@ -467,7 +471,7 @@ Local blockchain records may reset when the Hardhat node is restarted.
 
 ## Limitations
 
-- MetaMask displayed a phishing or wallet-draining warning during public-site testing. Its cause has not been established. Do not bypass the warning or connect a wallet until investigated and resolved; use wallet-free verification for the demonstration.
+- MetaMask displayed a phishing or wallet-draining warning during public-site testing. Its cause has not been established. Public wallet operations are disabled; a [manual review request](https://github.com/MetaMask/eth-phishing-detect/issues/324584) has been submitted and is open. Do not bypass the warning, connect a wallet or approve transactions on the flagged public site; use wallet-free verification for the demonstration.
 - Public verification depends on the availability of the configured RPC provider.
 
 - The current system supports a single authorized issuer.
@@ -493,7 +497,7 @@ Local blockchain records may reset when the Hardhat node is restarted.
 - React production build: Successful.
 - Valid certificate verification: Passed.
 - Revoked certificate verification: Passed.
-- Blockchain activity history: Passed.
+- Blockchain activity history: three records confirmed by the project owner on the live site after the history fix; intermittent RPC retrieval errors may still occur in other browsers or networks.
 
 ### Testing Evidence
 
@@ -508,7 +512,7 @@ Local blockchain records may reset when the Hardhat node is restarted.
 ### Known Security Limitations
 
 - 18 development dependency vulnerabilities remain.
-- The MetaMask security warning remains unresolved.
+- The MetaMask security warning remains unresolved; public wallet operations are disabled and the review request is open.
 - Users should not bypass wallet security warnings.
 - No independent security audit has been conducted.
 - This project is an educational testnet prototype.
