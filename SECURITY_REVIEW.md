@@ -130,3 +130,12 @@ Before real use, address the following, roughly in this order:
 4. The dependency classification and audit.
 5. A clearer verification result that distinguishes revoked from unregistered.
 6. Broader testing and an independent audit.
+
+## 8. Follow-up (20 December 2026)
+
+This is an update to the dated review above, not a new independent audit.
+
+- Finding 1: Public frontend wallet connection and issuer transactions have been disabled. Local Hardhat development remains available. A [manual MetaMask classification review](https://github.com/MetaMask/eth-phishing-detect/issues/324584) has been requested; the warning is not resolved.
+- Finding 4: Ethers.js is now a production dependency pinned to 6.17.0, and its `ws` dependency is overridden to 8.23.2. The recorded production dependency audit reports zero findings; development dependency findings remain, and the audit is not a guarantee of frontend security.
+- Finding 8: History retrieval now uses the configured deployment block and a single log query, with duplicate-request protection and no periodic polling. The project owner confirmed three live events. Intermittent provider or browser-dependent errors remain possible.
+- Latest recorded local regression results: 15 passing tests (10 certificate-specific, five Counter sample tests), successful Vite production build, zero production dependency audit findings. No new tests or independent security audit were performed as part of this documentation update.
