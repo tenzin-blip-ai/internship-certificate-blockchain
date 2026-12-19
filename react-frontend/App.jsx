@@ -28,6 +28,8 @@ const RPC_URL = import.meta.env.VITE_PUBLIC_RPC_URL || (
         : "http://127.0.0.1:8545"
 );
 
+const WALLET_WRITES_ENABLED = Number(CHAIN_ID) === 31337 && ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
 const publicProvider = new ethers.JsonRpcProvider(RPC_URL, Number(CHAIN_ID));
 const readContract = new ethers.Contract(ADDRESS, ABI, publicProvider);
 
@@ -36,7 +38,7 @@ function App() {
     const [account, setAccount] = useState("");
     const [isOwner, setIsOwner] = useState(false);
     const [walletStatus, setWalletStatus] = useState(
-        "Wallet not connected"
+        WALLET_WRITES_ENABLED ? "Wallet not connected" : "Wallet operations temporarily disabled pending security review."
     );
 
     const [file, setFile] = useState(null);
@@ -79,6 +81,7 @@ function App() {
     }
 
     async function connectWallet() {
+        if (!WALLET_WRITES_ENABLED) return;
         try {
             if (!window.ethereum) {
                 throw new Error("Please install MetaMask.");
@@ -132,7 +135,7 @@ function App() {
     }
 
     useEffect(() => {
-        if (!window.ethereum) return;
+        if (!WALLET_WRITES_ENABLED || !window.ethereum) return;
 
         const reload = () => window.location.reload();
 
@@ -376,9 +379,9 @@ useEffect(() => {
 
                 <button
                     id="connectWallet"
-                    onClick={connectWallet}
+                    onClick={connectWallet} disabled={!WALLET_WRITES_ENABLED}
                 >
-                    {account ? "Wallet Connected" : "Connect MetaMask"}
+                    {!WALLET_WRITES_ENABLED ? "Public Verification Mode" : account ? "Wallet Connected" : "Connect MetaMask"}
                 </button>
 
                 <p
