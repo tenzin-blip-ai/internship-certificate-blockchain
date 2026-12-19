@@ -11,7 +11,7 @@ The Blockchain-Based Internship Certificate System is a web application that all
 
 1. Open Google Chrome or another web browser.
 2. Visit https://internship-certificate-blockchain.vercel.app.
-3. The homepage displays the main features of the system.
+3. The homepage displays Public Verification Mode. No wallet connection is needed.
 4. Explore the certificate verification and blockchain activity sections.
 5. ![Project Homepage](../screenshots/homepage.png)
 
@@ -68,11 +68,9 @@ The application checks whether the uploaded document matches the registered cert
 
 This section helps users understand certificate-related activities recorded on the blockchain.
 
-### 8. Other Available Features
+### 8. Other Available Features (Local Development Only)
 
-- **Issue Certificate:** Used by authorized users to register new certificates.
-- **Revoke Certificate:** Used by authorized users to revoke certificates.
-- **Connect MetaMask:** Connects a wallet for blockchain-related operations.
+The public website currently disables wallet connection, issuance and revocation while the MetaMask security warning is under review. Authorized issuer workflows are available on the loopback-hosted local Hardhat test network as described in the README.
 
 ### 9. Conclusion
 
@@ -85,5 +83,5 @@ Testing Certificate ID 1 and Certificate ID 2 demonstrated that the application 
 Public certificate verification does not require a wallet.
 Do not connect MetaMask or approve transactions if a security
 warning appears. The warning must be investigated and resolved
-before wallet-based operations are demonstrated.
+before public wallet-based operations are demonstrated. [Security review request #324584](https://github.com/MetaMask/eth-phishing-detect/issues/324584) is open.
 
