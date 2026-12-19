@@ -293,55 +293,80 @@ function App() {
         }
     }
 
-    async function loadHistory(instance) {
-        try {
-            const configuredBlock = import.meta.env.VITE_DEPLOYMENT_BLOCK;
-            if (Number(CHAIN_ID) === 11155111 && !configuredBlock) {
-                throw new Error("Configure VITE_DEPLOYMENT_BLOCK to load history.");
-            }
-            const fromBlock = Number(configuredBlock || 0);
-            const latest = await publicProvider.getBlockNumber();
-            const issued = [];
-            const revoked = [];
-            for (let start = fromBlock; start <= latest; start += 1000) {
-                const end = Math.min(start + 999, latest);
-                issued.push(...await instance.queryFilter(
-                    instance.filters.CertificateIssued(), start, end
-                ));
-                revoked.push(...await instance.queryFilter(
-                    instance.filters.CertificateRevoked(), start, end
-                ));
-            }
+   const historyRequest = React.useRef(false);
 
-            const events = [
-                ...issued.map(event => ({
-                    event,
-                    type: "Certificate Issued"
-                })),
-                ...revoked.map(event => ({
-                    event,
-                    type: "Certificate Revoked"
-                }))
-            ];
+async function loadHistory(instance) {
+    if (historyRequest.current) return;
 
-            events.sort((a, b) =>
-                b.event.blockNumber - a.event.blockNumber ||
-                b.event.index - a.event.index
-            );
+    historyRequest.current = true;
 
-            setHistory(events);
-            notify("history", "");
+    try {
+        const configuredBlock =
+            import.meta.env.VITE_DEPLOYMENT_BLOCK;
 
-        } catch (error) {
-            notify("history", errorText(error), "error");
+        if (Number(CHAIN_ID) === 11155111 && !configuredBlock) {
+            throw new Error("Deployment block is not configured.");
         }
-    }
 
-    useEffect(() => {
-        loadHistory(readContract);
-        const timer = window.setInterval(() => loadHistory(readContract), 30000);
-        return () => window.clearInterval(timer);
-    }, []);
+        const fromBlock = Number(configuredBlock || 0);
+
+        if (!Number.isSafeInteger(fromBlock) || fromBlock < 0) {
+            throw new Error("Invalid deployment block.");
+        }
+
+        notify("history", "Loading blockchain activity...", "pending");
+
+        const logs = await publicProvider.getLogs({
+            address: ADDRESS,
+            fromBlock: fromBlock,
+            toBlock: "latest"
+        });
+
+        const events = [];
+
+        for (const log of logs) {
+            const parsed = instance.interface.parseLog(log);
+
+            if (!parsed) continue;
+
+            events.push({
+                event: {
+                    args: parsed.args,
+                    blockNumber: log.blockNumber,
+                    transactionHash: log.transactionHash,
+                    index: log.index
+                },
+                type: parsed.name === "CertificateIssued"
+                    ? "Certificate Issued"
+                    : "Certificate Revoked"
+            });
+        }
+
+        events.sort((a, b) =>
+            b.event.blockNumber - a.event.blockNumber ||
+            b.event.index - a.event.index
+        );
+
+        setHistory(events);
+        notify("history", "");
+
+    } catch (error) {
+        console.error("Blockchain history error:", error);
+
+        notify(
+            "history",
+            "Unable to refresh blockchain history. Please try again.",
+            "error"
+        );
+
+    } finally {
+        historyRequest.current = false;
+    }
+}
+
+useEffect(() => {
+    loadHistory(readContract);
+}, []);
 
     return (
         <>
